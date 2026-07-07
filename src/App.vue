@@ -63,7 +63,14 @@ function initializeTube() {
     return
   }
 
-  availableSticks.value = Array.from({ length: count }, (_, i) => i + 1)
+  const sticks = Array.from({ length: count }, (_, i) => i + 1)
+  for (let i = sticks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = sticks[i]!
+    sticks[i] = sticks[j]!
+    sticks[j] = tmp
+  }
+  availableSticks.value = sticks
   records.value = []
   currentDrawerName.value = ''
   drawerName.value = ''
